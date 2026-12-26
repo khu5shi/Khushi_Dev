@@ -38,7 +38,7 @@ export default function Navbar({ onOpenWhatsApp, onOpenResume }: NavbarProps) {
           : 'py-6 bg-transparent'
         }`}
     >
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 flex items-center justify-between">
 
         <Link
           href="#"

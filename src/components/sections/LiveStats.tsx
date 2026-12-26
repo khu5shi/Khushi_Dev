@@ -19,17 +19,25 @@ interface LeetCodeStats {
   ranking: number;
 }
 
+interface GfgStats {
+  problemsSolved: string;
+  score: string;
+  streak: string;
+}
+
 export default function LiveStats() {
   const [githubStats, setGithubStats] = useState<GithubStats | null>(null);
   const [leetcodeStats, setLeetcodeStats] = useState<LeetCodeStats | null>(null);
+  const [gfgStats, setGfgStats] = useState<GfgStats | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchStats() {
       try {
-        const [ghRes, lcRes] = await Promise.all([
-          fetch(`/api/github?username=${portfolioConfig.socials.github.split('/').pop()}`),
-          fetch(`/api/leetcode?username=${portfolioConfig.socials.leetcode.split('/u/')[1]?.replace('/', '') || 'khus5hi'}`)
+        const [ghRes, lcRes, gfgRes] = await Promise.all([
+          fetch('/api/github'),
+          fetch('/api/leetcode'),
+          fetch('/api/gfg'),
         ]);
 
         if (ghRes.ok) {
@@ -39,6 +47,10 @@ export default function LiveStats() {
         if (lcRes.ok) {
           const lcData = await lcRes.json();
           setLeetcodeStats(lcData.data);
+        }
+        if (gfgRes.ok) {
+          const gfgData = await gfgRes.json();
+          setGfgStats(gfgData.data);
         }
       } catch (error) {
         console.error('Error fetching stats:', error);
@@ -52,23 +64,27 @@ export default function LiveStats() {
   const statCards = [
     {
       title: 'GitHub Repositories',
-      value: githubStats ? githubStats.publicRepos : '-',
+      value: githubStats ? githubStats.publicRepos : portfolioConfig.codingStatsFallback.github.publicRepos,
       icon: FiGithub,
+      href: portfolioConfig.socials.github,
     },
     {
       title: 'GFG Solved',
-      value: portfolioConfig.codingStatsFallback.gfg.problemsSolved,
+      value: gfgStats ? gfgStats.problemsSolved : portfolioConfig.codingStatsFallback.gfg.problemsSolved,
       icon: SiGeeksforgeeks,
+      href: portfolioConfig.socials.gfg,
     },
     {
       title: 'LeetCode Solved',
-      value: leetcodeStats ? leetcodeStats.totalSolved : '-',
+      value: leetcodeStats ? leetcodeStats.totalSolved : portfolioConfig.codingStatsFallback.leetcode.totalSolved,
       icon: FiCode,
+      href: portfolioConfig.socials.leetcode,
     },
     {
       title: 'GFG Coding Score',
-      value: portfolioConfig.codingStatsFallback.gfg.score,
+      value: gfgStats ? gfgStats.score : portfolioConfig.codingStatsFallback.gfg.score,
       icon: FiTrendingUp,
+      href: portfolioConfig.socials.gfg,
     }
   ];
 
@@ -79,7 +95,13 @@ export default function LiveStats() {
         
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
           {statCards.map((stat, idx) => (
-            <div key={idx} className="bento-card p-6 flex flex-col justify-between h-32">
+            <a
+              key={idx}
+              href={stat.href}
+              target="_blank"
+              rel="noreferrer"
+              className="bento-card p-6 flex flex-col justify-between h-32 hover:border-black/30 dark:hover:border-white/30 transition-colors"
+            >
               <div className="flex justify-between items-start">
                 <span className="text-xs text-light-muted dark:text-dark-muted font-medium uppercase tracking-wider">
                   {stat.title}
@@ -89,7 +111,7 @@ export default function LiveStats() {
               <div className="text-3xl font-medium text-black dark:text-white">
                 {loading ? <span className="animate-pulse">...</span> : stat.value}
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </div>
