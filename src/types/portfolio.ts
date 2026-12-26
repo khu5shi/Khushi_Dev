@@ -4,6 +4,9 @@ export interface Project {
   subtitle?: string;
   description: string;
   longDescription?: string;
+  why?: string;
+  features?: string[];
+  security?: string[];
   tags: string[];
   category: 'Full-Stack' | 'Next.js & TypeScript' | 'Machine Learning' | 'Web Apps';
   githubUrl: string;

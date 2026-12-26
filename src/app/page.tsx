@@ -42,14 +42,16 @@ export default function Home() {
           onOpenWhatsApp={handleOpenWhatsApp}
           onOpenResume={handleOpenResume}
         />
-        
-        <LiveStats />
+
+        <Experience section="Experience" />
         
         <Projects />
         
         <Skills />
         
-        <Experience />
+        <LiveStats />
+        
+        <Experience section="Education" />
         
         <ContactWhatsApp 
           onOpenWhatsApp={handleOpenWhatsApp}

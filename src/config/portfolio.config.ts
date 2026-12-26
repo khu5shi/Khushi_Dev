@@ -5,7 +5,7 @@ export const portfolioConfig = {
     name: "Khushi Agrawal",
     firstName: "Khushi",
     role: "Full-Stack Software Engineer & Problem Solver",
-    tagline: "Building scalable enterprise web systems, high-performance APIs, and data-driven solutions with precision.",
+    tagline: "I build full-stack web apps and backend APIs, and I'm exploring AI.",
     bio: [
       "I am a passionate Full-Stack Developer specializing in modern TypeScript, Next.js, and scalable Node.js/Express architectures.",
       "With a strong foundation in Data Structures & Algorithms (200+ LeetCode problems solved) and hands-on experience developing production-grade applications, I bridge the gap between robust backend systems and intuitive, human-centered user experiences.",
@@ -15,7 +15,7 @@ export const portfolioConfig = {
     whatsappNumber: "7394874292", // Update with your 10-digit WhatsApp number (with 91 country code, no +)
     location: "India",
     availability: {
-      status: "Open to opportunities",
+      status: "Open to full-time opportunities",
       badge: "Open to Work",
     },
   },
@@ -94,16 +94,52 @@ export const portfolioConfig = {
     {
       id: "eump-portal",
       title: "EUMP — Enterprise User Management Portal",
-      subtitle: "Full-Stack Enterprise Access & Team Governance Suite",
-      description: "Production-ready enterprise administration platform with end-to-end user lifecycles, role-based access control (RBAC), multi-tenant employee management, project tracking, real-time audit logs, and multilingual capabilities.",
-      longDescription: "Engineered with Next.js, Express, TypeScript, and MongoDB. Features secure OTP-driven authentication, WebSocket real-time collaboration with Socket.io, robust permission matrices, and granular audit trail logging for enterprise compliance.",
+      subtitle: "Employee, Project & Compliance Management Platform",
+      description: "A full-stack admin portal for managing employee records, project assignments, task workflows, and audit logs with strict role-based access and data privacy compliance.",
+      why: "Teams often rely on scattered spreadsheets and basic admin panels without proper access control or audit history. I built EUMP to provide one secure portal for managing staff, tasks, and compliance.",
+      features: [
+        "Role-based dashboards for Admins and Employees (staff invites, block/unblock, projects, and task assignments).",
+        "6-digit email and phone OTP verification before account creation, plus English and Hindi support (react-i18next).",
+        "Real-time task status updates via Socket.io and diff-based security audit logs tracking exact field changes.",
+        "Profile management with instant preview and Cloudinary image uploads using memory-only Multer buffering."
+      ],
+      security: [
+        "HttpOnly SameSite JWT access (15m) and refresh (7d) cookie rotation with zero localStorage token storage.",
+        "Dual-token CSRF protection (X-CSRF-Token), recursive XSS payload sanitization, NoSQL injection filtering, and Zod validation.",
+        "DPDP Act 2023 compliance: user erasure anonymizes PII and keeps 90-day encrypted TTL archive snapshots."
+      ],
       tags: ["Next.js", "TypeScript", "Node.js", "Express", "MongoDB", "Socket.io", "RBAC"],
       category: "Full-Stack",
       githubUrl: "https://github.com/khu5shi/EUMP-Enterprise-User-Managment-Portal-",
-      liveUrl: "https://github.com/khu5shi/EUMP-Enterprise-User-Managment-Portal-",
+      liveUrl: "",
       featured: true,
-      metrics: ["Real-time Socket.io Sync", "Multi-role RBAC Architecture", "Automated Audit Logging"],
-      techStack: ["Next.js", "TypeScript", "Express", "MongoDB", "Socket.io", "Tailwind CSS"],
+      metrics: ["HttpOnly JWT + CSRF", "Socket.io Real-Time", "DPDP Act 2023 Compliant"],
+      techStack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Zustand", "TanStack Query", "Node.js", "Express", "MongoDB", "Socket.io", "Zod", "Cloudinary", "Swagger"],
+    },
+    {
+      id: "career-os",
+      title: "CareerOS — Job-Search CRM & AI Platform",
+      subtitle: "Apply anywhere. Manage everything in one place.",
+      description: "A personal job-search CRM and AI platform that brings job portals, emails, referrals, and recruiter conversations into one workspace.",
+      why: "While applying across multiple job portals, keeping track of applications, cold emails, recruiter calls, and interview updates across different tools got messy. I designed CareerOS to manage the whole job search in one place with minimal manual effort.",
+      features: [
+        "Kanban and list application tracking with duplicate detection, company-wise history, and follow-up reminders.",
+        "Universal job capture from pasted JDs, PDFs, screenshots (Tesseract OCR), and a Chrome extension, plus Gmail API + Pub/Sub sync for auto-detected status updates.",
+        "Recruiter CRM with communication timelines and a Quick Lookup Mode for incoming recruiter calls.",
+        "Resume versioning, explainable resume-to-JD matching (embeddings + pgvector), personalized cold emails, and a RAG-powered career assistant for interview prep."
+      ],
+      security: [
+        "Monorepo modular monolith with versioned FastAPI REST APIs and separate Celery + Celery Beat workers sharing the Python backend.",
+        "Strict user data isolation, idempotency, safe concurrent transactions, background job retries, and AI response validation.",
+        "Observability and testing with Structlog, Sentry, OpenTelemetry, Pytest, Vitest, Playwright, Docker, and GitHub Actions."
+      ],
+      tags: ["Next.js", "TypeScript", "FastAPI", "Python", "PostgreSQL", "pgvector", "RAG"],
+      category: "Full-Stack",
+      githubUrl: "",
+      liveUrl: "",
+      featured: true,
+      metrics: ["Modular Monolith", "RAG + pgvector", "Celery + Gmail Pub/Sub"],
+      techStack: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Redux Toolkit", "FastAPI", "Python", "PostgreSQL", "SQLAlchemy", "Alembic", "pgvector", "Redis", "Celery", "Tesseract OCR", "RAG", "Gmail API", "Docker"],
     },
     {
       id: "amazon-clone",
@@ -115,22 +151,9 @@ export const portfolioConfig = {
       category: "Full-Stack",
       githubUrl: "https://github.com/khu5shi/Amazon_Clone",
       liveUrl: "https://github.com/khu5shi/Amazon_Clone",
-      featured: true,
+      featured: false,
       metrics: ["Live 60s Email OTP", "OpenStreetMap Geolocation", "DPDP Act 2023 Compliant"],
       techStack: ["Next.js 14", "TypeScript", "Express.js", "MongoDB", "Tailwind CSS"],
-    },
-    {
-      id: "career-os",
-      title: "CareerOS",
-      subtitle: "Career Management & Tracking",
-      description: "A comprehensive platform to track job applications, manage career goals, and build professional portfolios.",
-      tags: ["Next.js", "TypeScript", "Tailwind CSS"],
-      category: "Web Apps",
-      githubUrl: "https://github.com/khu5shi/CareerOS",
-      liveUrl: "https://github.com/khu5shi/CareerOS",
-      featured: true,
-      metrics: ["Application Tracking", "Goal Management"],
-      techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
     },
     {
       id: "travel-grid",
@@ -141,7 +164,7 @@ export const portfolioConfig = {
       category: "Full-Stack",
       githubUrl: "https://github.com/khu5shi/TravelGrid",
       liveUrl: "https://github.com/khu5shi/TravelGrid",
-      featured: true,
+      featured: false,
       metrics: ["Trip Planning", "Itinerary Organization"],
       techStack: ["React", "Node.js", "Express", "MongoDB"],
     },
@@ -154,7 +177,7 @@ export const portfolioConfig = {
       category: "Web Apps",
       githubUrl: "https://github.com/khu5shi/tripPlaner",
       liveUrl: "https://github.com/khu5shi/tripPlaner",
-      featured: true,
+      featured: false,
       metrics: ["Smart Itineraries", "Destination Discovery"],
       techStack: ["JavaScript", "React", "APIs"],
     },
@@ -167,7 +190,7 @@ export const portfolioConfig = {
       category: "Machine Learning",
       githubUrl: "https://github.com/khu5shi/loan-approval-prediction-ml",
       liveUrl: "https://github.com/khu5shi/loan-approval-prediction-ml",
-      featured: true,
+      featured: false,
       metrics: ["Predictive Risk Scoring", "High Precision Classification", "Feature Engineering"],
       techStack: ["Python", "Scikit-Learn", "Pandas", "NumPy", "Matplotlib"],
     },
@@ -175,74 +198,115 @@ export const portfolioConfig = {
 
   skillCategories: [
     {
-      title: "Frontend Engineering",
-      iconName: "Layout",
-      skills: [
-        { name: "Next.js 14", highlight: true },
-        { name: "React.js", highlight: true },
-        { name: "TypeScript", highlight: true },
-        { name: "JavaScript (ES6+)", highlight: true },
-        { name: "Tailwind CSS", highlight: true },
-        { name: "HTML5 & Semantic Web" },
-        { name: "CSS3 & Modern Animations" },
-        { name: "Responsive UI/UX" },
-      ]
-    },
-    {
-      title: "Backend & Systems",
-      iconName: "Server",
-      skills: [
-        { name: "Node.js", highlight: true },
-        { name: "Express.js", highlight: true },
-        { name: "RESTful API Design", highlight: true },
-        { name: "Socket.io (WebSockets)", highlight: true },
-        { name: "Role-Based Access (RBAC)" },
-        { name: "JWT & OTP Authentication" },
-        { name: "Microservices Architecture" },
-        { name: "Server-Side Rendering (SSR)" },
-      ]
-    },
-    {
-      title: "Databases & Storage",
+      title: "Languages & Databases",
       iconName: "Database",
       skills: [
+        { name: "Python", highlight: true },
+        { name: "JavaScript (ES6+)", highlight: true },
+        { name: "TypeScript", highlight: true },
+        { name: "C++" },
+        { name: "SQL", highlight: true },
         { name: "MongoDB", highlight: true },
-        { name: "Mongoose ODM", highlight: true },
-        { name: "SQL & Relational Models" },
-        { name: "Data Aggregation Pipelines" },
-        { name: "Database Indexing & Query Tuning" },
       ]
     },
     {
-      title: "Core CS & Problem Solving",
+      title: "Frontend",
+      iconName: "Layout",
+      skills: [
+        { name: "React.js", highlight: true },
+        { name: "Next.js", highlight: true },
+        { name: "Redux Toolkit", highlight: true },
+        { name: "HTML5" },
+        { name: "CSS3" },
+        { name: "Tailwind CSS", highlight: true },
+      ]
+    },
+    {
+      title: "Backend & APIs",
+      iconName: "Server",
+      skills: [
+        { name: "FastAPI", highlight: true },
+        { name: "Node.js", highlight: true },
+        { name: "Express.js", highlight: true },
+        { name: "REST APIs", highlight: true },
+        { name: "Socket.io" },
+        { name: "JWT Authentication" },
+        { name: "AWS S3" },
+      ]
+    },
+    {
+      title: "AI Tools & Integrations",
       iconName: "Cpu",
       skills: [
-        { name: "Data Structures & Algorithms", highlight: true },
-        { name: "OOPS", highlight: true },
-        { name: "DBMS", highlight: true },
-        { name: "Operating Systems (OS)", highlight: true },
-        { name: "LeetCode (200+ Solved)", highlight: true },
-        { name: "GeeksforGeeks (Active)", highlight: true },
-        { name: "C++" },
-        { name: "Java" },
-        { name: "Python", highlight: true },
+        { name: "RAG", highlight: true },
+        { name: "LLM", highlight: true },
+        { name: "Prompt Design", highlight: true },
+        { name: "Embeddings" },
+        { name: "Vector Search" },
+        { name: "Copilot" },
+        { name: "Codex" },
+        { name: "Antigravity" },
       ]
     },
     {
-      title: "Tools, DevOps & Practices",
+      title: "Tools & Deployment",
       iconName: "Wrench",
       skills: [
-        { name: "Git & GitHub", highlight: true },
-        { name: "Vite & Modern Bundlers" },
-        { name: "Postman API Testing" },
-        { name: "Linux CLI & Bash" },
-        { name: "Vercel & Cloud Deployment" },
-        { name: "Clean Architecture Principles" },
+        { name: "GitHub", highlight: true },
+        { name: "Postman", highlight: true },
+        { name: "Vercel", highlight: true },
+        { name: "Render" },
+        { name: "Railway" },
+      ]
+    },
+    {
+      title: "Core Concepts",
+      iconName: "BookOpen",
+      skills: [
+        { name: "DSA", highlight: true },
+        { name: "OOPs", highlight: true },
+        { name: "Debugging" },
+        { name: "Performance Optimization", highlight: true },
       ]
     }
   ] as SkillCategory[],
 
   experiences: [
+    {
+      id: "exp-wyreflow",
+      role: "Node.js Developer",
+      organization: "Wyreflow Technologies",
+      period: "Nov 2026 — Present",
+      location: "Remote",
+      description: [
+        "Merged 45+ pull requests across the backend and frontend on a live job portal (HireShala).",
+        "Fixed security issues including file upload magic-byte checks, Google OAuth validation, RBAC privilege checks, BOLA protection, XSS sanitization, and OTP-first signup.",
+        "Built Recruiter and Managed HR features such as inline applicant views, filter tabs, confirmation modals, and a dedicated login route.",
+        "Worked on Career Support and Launchpad flows: sequential ticket IDs, Razorpay fee-locking and T&C checks, pincode lookup APIs, and student notifications.",
+        "Fixed mobile opportunities list and filter views (clearing stale details on empty results), and improved manager creation reliability in MongoDB.",
+        "Improved frontend speed and code quality by converting 17 heavy images to WebP, removing duplicate code, and fixing 149 ESLint errors and Vitest tests for SonarCloud CI."
+      ],
+      technologies: ["Node.js", "Express", "React", "Vite", "Tailwind CSS", "MongoDB", "Redis", "Vitest", "SonarCloud"],
+      type: "Experience"
+    },
+    {
+      id: "exp-mobiloitte",
+      role: "Intern Software Engineer (AI-Ready Full-Stack)",
+      organization: "Mobiloitte Technologies India Pvt. Ltd.",
+      period: "Jun 2026 — Oct 2026",
+      location: "India",
+      description: [
+        "Built and integrated 5+ REST APIs for the Leave Application module of an existing HRMS, including role-based access control (RBAC) and backend security checks.",
+        "Centralized 20+ APIs into a shared Axios layer with reusable service functions and common config, making frontend API calls cleaner and easier to maintain.",
+        "Improved data fetch speed from 10s to 3s (70% faster) by optimizing API flows and cutting down unnecessary database queries.",
+        "Learned vibe coding essentials and token optimization techniques to write better prompts.",
+        "Built a chatbot during training using WebSockets, starting with a fast-path flow (handling greetings and gibberish) and then adding a RAG-based module with LLMs, chunking, embeddings, vector databases, and orchestration.",
+        "Built a Flutter app as an assigned task and worked across Next.js, TypeScript, Node.js, MongoDB, PostgreSQL, and basics of Go.",
+        "Tested 4+ web applications end-to-end, reported critical bugs, and helped resolve them before release."
+      ],
+      technologies: ["Next.js", "TypeScript", "Node.js", "MongoDB", "PostgreSQL", "RAG", "LLM", "Embeddings", "Vector DB", "Chunking", "WebSockets", "RBAC", "Go (Basics)", "Flutter", "Axios"],
+      type: "Experience"
+    },
     {
       id: "edu-1",
       role: "B.Tech in Computer Science and Engineering",
